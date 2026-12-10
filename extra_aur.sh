@@ -189,6 +189,20 @@ sudo systemctl start  man-db.service
 git clone https://github.com/alexanderjeurissen/ranger_devicons ~/.config/ranger/plugins/ranger_devicons
 git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 
+echo -e "Install Arc-Dark theme" & sleep 1
+mkdir -p /tmp/arc-extract ~/.themes && cd /tmp/arc-extract
+HOST="ftp.de.debian"
+TLD="org"
+DEB_PATH="debian/pool/main/a/arc-theme/arc-theme_20221218-1_all.deb"
+wget -q --show-progress "http://${HOST}.${TLD}/${DEB_PATH}"
+ar x arc-theme_20221218-1_all.deb
+tar -xf data.tar.xz
+cp -r usr/share/themes/Arc* ~/.themes/
+sudo cp -r usr/share/themes/Arc* /usr/share/themes/
+cd $DIR
+rm -rf /tmp/arc-extract
+echo -e "Install Arc-Dark theme done!" & sleep 1
+
 
 
 
