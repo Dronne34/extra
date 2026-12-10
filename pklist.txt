@@ -159,6 +159,7 @@ pamixer
 partimage
 pass
 pavucontrol
+papirus-icon-theme
 pcsclite
 picom
 pipewire
