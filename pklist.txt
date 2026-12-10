@@ -16,7 +16,6 @@ bleachbit
 bluez
 bluez-utils
 bmon
-bridge-utils
 broadcom-wl-dkms
 btrfs-progs
 calcurse
@@ -77,7 +76,6 @@ gvfs-mtp
 gvfs-nfs
 gvfs-smb
 hdparm
-hexchat
 highlight
 htop
 hwinfo
@@ -93,7 +91,6 @@ isync
 iw
 iwd
 jfsutils
-kdb
 laptop-detect
 less
 libadwaita
@@ -145,7 +142,6 @@ net-tools
 newsboat
 nfs-utils
 nilfs-utils
-nitrogen
 noto-fonts
 noto-fonts-emoji
 nss-mdns
@@ -251,7 +247,6 @@ vpnc
 vulkan-intel
 vulkan-radeon
 w3m
-webkit2gtk
 wget
 wireless-regdb
 wireless_tools
