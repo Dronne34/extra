@@ -303,6 +303,7 @@ xorg-xkill
 xorg-xlsatoms
 xorg-xlsclients
 xorg-xpr
+xorg-xset
 xorg-xrandr
 xorg-xrefresh
 xorg-xsetroot
