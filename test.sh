@@ -194,7 +194,7 @@ rm -rf st/ dmenu-5.2/ dwm-6.4/ dwmblocks/
 
 sudo cp -rf "$DIR/bin/30-touchpad.conf" /usr/share/X11/xorg.conf.d/
 #sudo cp -rf "$DIR/bin/bluetooth-disable-before-sleep.service" /etc/systemd/system/
-sudo cp -rf "$DIR/bin/20-intel.conf" /etc/X11/xorg.conf.d/
+
 sudo cp -rf "$DIR/bin/pacman.conf" /etc/
 sudo cp -rf "$DIR/bin/oblivion.xml" /usr/share/gtksourceview-4/styles/
 sudo cp -rf "$DIR/bin/backlight.rules" /etc/udev/rules.d/
@@ -205,7 +205,7 @@ sudo cp -rf "$HOME/.local/bin/pfetch" /usr/bin/
 sudo cp -rf "$HOME/.local/bin/dmenu_run_history" /usr/local/bin/
 sudo cp -rf "$HOME/.local/bin/dm-power" /usr/local/bin/
 
-grep -qxF 'GTK_THEME=Arc-Dark' /etc/environment || echo 'GTK_THEME=Arc-Dark' | sudo tee -a /etc/environment
+# grep -qxF 'GTK_THEME=Arc-Dark' /etc/environment || echo 'GTK_THEME=Arc-Dark' | sudo tee -a /etc/environment
 
 ### System service
 sudo systemctl start man-db.service
