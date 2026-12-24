@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-echo  
+echo
 tput setaf 3
 echo "Installing packages from pklist!"
 tput sgr0
@@ -9,7 +9,7 @@ DIR="$HOME/Github/extra"
 DIR_DMENU="$HOME/Github/extra/dmenu-5.2"
 DIR_DWM="$HOME/Github/extra/dwm-6.4"
 DIR_DWB="$HOME/Github/extra/dwmblocks"
-DIR_ST="$HOME/Github/extra/st"
+DIR_ST="$HOME/Github/extra/st-9.3"
 
 BLUE='\033[38;5;4m'
 RED='\033[0;31m'
@@ -17,18 +17,20 @@ GREEN='\033[0;32m'
 NC='\033[0m'
 
 # Adăugare error handling
-set -e  # Exit on any error
+set -e # Exit on any error
 
 # Verificare prerequisite
-command -v git >/dev/null 2>&1 || { echo "Git not installed"; exit 1; }
+command -v git >/dev/null 2>&1 || {
+  echo "Git not installed"; exit 1
+}
 
-sudo pacman -S --needed --noconfirm - < "${PWD%/}/pklist.txt"
-echo -e "${GREEN}Installing packages done! ${NC}\n" 
+sudo pacman -S --needed --noconfirm - <"${PWD%/}/pklist.txt"
+echo -e "${GREEN}Installing packages done! ${NC}\n"
 xdg-user-dirs-update --force
 
 # Install trizen
-echo -e "${GREEN}Clone trizen for install! ${NC}\n"  
-echo -e "${RED}Remove older folder! ${NC}\n" 
+echo -e "${GREEN}Clone trizen for install! ${NC}\n"
+echo -e "${RED}Remove older folder! ${NC}\n"
 cd /tmp
 rm -rf trizen
 AUR_SUB="aur"
@@ -39,27 +41,28 @@ cd /tmp/trizen
 makepkg -fsi --noconfirm
 rm -rf /tmp/trizen
 cd "$HOME"
-echo -e "${GREEN}Trizen done${NC}" 
+echo -e "${GREEN}Trizen done${NC}"
 
 # Install from AUR
-echo -e "Install from AUR"  
+echo -e "Install from AUR"
 pkaur=(
-# pulseaudio-nextsink
-# sublime-text-4
-# task-spooler
-i3lock-color
-checkupdates-systemd-git
-# downgrade
-# reddio
+  # pulseaudio-nextsink
+  # sublime-text-4
+  # task-spooler
+  i3lock-color
+  checkupdates-systemd-git
+  brave-bin
+  # downgrade
+  # reddio
 )
 
 for package in "${pkaur[@]}"; do
-    if ! pacman -Qm "$package" &>/dev/null; then
-        echo -e "Installing $package..."
-        trizen -S --noconfirm "$package"
-    else
-        echo -e "$package --> From AUR is already installed. Skipping."
-    fi
+  if ! pacman -Qm "$package" &>/dev/null; then
+    echo -e "Installing $package..."
+    trizen -S --noconfirm "$package"
+  else
+    echo -e "$package --> From AUR is already installed. Skipping."
+  fi
 done
 
 echo -e "Install from AUR done"
@@ -78,8 +81,8 @@ rm -rf "$HOME/.fzf"
 rm -rf "$HOME/.oh-my-zsh"
 rm -rf "$HOME/.home"
 
-git clone --depth 1 "https://${GH}/Dronne34/config" "$HOME/.config"
 # git clone --depth 1 "https://${GH}/Dronne34/font" "$HOME/.fonts"
+git clone --depth 1 "https://${GH}/Dronne34/config" "$HOME/.config"
 git clone --depth 1 "https://${GH}/Dronne34/home" "$HOME/.home"
 git clone --depth 1 "https://${GH}/junegunn/fzf.git" "$HOME/.fzf"
 
@@ -95,13 +98,13 @@ rm -rf "$HOME/Github/home"
 cp -rf "$HOME/.home" "$HOME/Github/home"
 
 find "$HOME/.home" -mindepth 1 -maxdepth 1 \
-    ! -name '.git' \
-    ! -name 'README.md' \
-    ! -name '~' \
-    ! -name 'curl_response' \
-    ! -name 'dconf-settings.ini' \
-    ! -name 'echo' \
-    -exec cp -arf {} "$HOME/" \;
+  ! -name '.git' \
+  ! -name 'README.md' \
+  ! -name '~' \
+  ! -name 'curl_response' \
+  ! -name 'dconf-settings.ini' \
+  ! -name 'echo' \
+  -exec cp -arf {} "$HOME/" \;
 
 rm -rf "$HOME/.home"
 
@@ -153,7 +156,7 @@ cd "$DIR"
 #### clone and install dwm-6.4
 rm -rf "$DIR_DWM"
 git clone --depth 1 "https://${GH}/Dronne34/dwm-6.4"
-cd "$DIR_DWM" 
+cd "$DIR_DWM"
 sudo make install
 echo -e "Install dwm-6.4 done!"
 sleep 1
@@ -162,7 +165,7 @@ cd "$DIR"
 ### clone and install dmenu
 rm -rf "$DIR_DMENU"
 git clone --depth 1 "https://${GH}/Dronne34/dmenu-5.2"
-cd "$DIR_DMENU" 
+cd "$DIR_DMENU"
 sudo make install
 echo -e "Install dmenu done!"
 sleep 1
@@ -170,8 +173,8 @@ sleep 1
 cd "$DIR"
 ### clone and install st-0.9
 rm -rf "$DIR_ST"
-git clone --depth 1 "https://${GH}/Dronne34/st"
-cd "$DIR_ST"  
+git clone --depth 1 "https://${GH}/Dronne34/st-9.3"
+cd "$DIR_ST"
 sudo make install
 echo -e "Install st-terminal done!"
 sleep 1
@@ -180,7 +183,7 @@ cd "$DIR"
 ### clone and install dwmblocks
 rm -rf "$DIR_DWB"
 git clone --depth 1 "https://${GH}/Dronne34/dwmblocks"
-cd "$DIR_DWB"  
+cd "$DIR_DWB"
 sudo make install
 echo -e "Install dwmblocks done!"
 sleep 1
@@ -188,7 +191,7 @@ sleep 1
 cd "$DIR"
 
 ### root
-rm -rf "$HOME/Github/st" "$HOME/Github/dmenu-5.2" "$HOME/Github/dwm-6.4" "$HOME/Github/dwmblocks"
+rm -rf "$HOME/Github/st-9.3" "$HOME/Github/dmenu-5.2" "$HOME/Github/dwm-6.4" "$HOME/Github/dwmblocks"
 cp -rf st/ dmenu-5.2/ dwm-6.4/ dwmblocks/ "$HOME/Github/"
 rm -rf st/ dmenu-5.2/ dwm-6.4/ dwmblocks/
 
